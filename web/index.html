@@ -41,6 +41,31 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <script>
+    (() => {
+      const updateAuthFieldAttributes = () => {
+        for (const input of document.querySelectorAll('input')) {
+          const autocomplete = input.autocomplete;
+          if (
+            (autocomplete === 'username' || autocomplete === 'email') &&
+            input.inputMode !== 'email'
+          ) {
+            input.inputMode = 'email';
+          }
+        }
+      };
+
+      new MutationObserver(updateAuthFieldAttributes).observe(
+        document.documentElement,
+        {
+          attributes: true,
+          attributeFilter: ['autocomplete', 'inputmode'],
+          childList: true,
+          subtree: true,
+        },
+      );
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

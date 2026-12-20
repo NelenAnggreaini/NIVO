@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "276383933099",
+    "project_id": "nivo-f6533",
+    "storage_bucket": "nivo-f6533.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:276383933099:android:225af167acedc120e48dee",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBT-tk6D3epcAsNl1Y3CAB43k2Jw6kMLkI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,75 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ownsProfile(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validProfile(uid) {
+      let data = request.resource.data;
+      return data.keys().hasAll([
+          'uid',
+          'fullName',
+          'email',
+          'photoType',
+          'avatarId',
+          'photoUrl',
+          'storagePath',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'fullName',
+          'email',
+          'photoType',
+          'avatarId',
+          'photoUrl',
+          'storagePath',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid == uid
+        && data.fullName is string
+        && data.fullName.size() <= 80
+        && data.email is string
+        && data.email.size() <= 320
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (
+          (
+            data.photoType == 'avatar'
+            && data.avatarId is string
+            && data.avatarId in ['bear', 'chick', 'frog']
+            && data.photoUrl == null
+            && data.storagePath == null
+          )
+          || (
+            data.photoType == 'upload'
+            && data.avatarId == null
+            && data.photoUrl is string
+            && data.photoUrl.size() <= 2048
+            && data.storagePath is string
+            && data.storagePath.size() <= 256
+            && data.storagePath.matches('^profile-image-[0-9]+$')
+          )
+        );
+    }
+
+    match /users/{uid} {
+      allow get: if ownsProfile(uid);
+      allow list: if false;
+      allow create: if ownsProfile(uid)
+        && validProfile(uid)
+        && request.resource.data.createdAt == request.time;
+      allow update: if ownsProfile(uid)
+        && validProfile(uid)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

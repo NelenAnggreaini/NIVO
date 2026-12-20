@@ -63,6 +63,13 @@ Perintah tersebut merupakan langkah menjalankan proyek Flutter. Keberhasilan bui
 
 NIVO masih berupa prototype yang dikembangkan secara bertahap. Beberapa bagian, seperti pengelolaan progres belajar dan penyempurnaan fitur, masih memiliki keterbatasan dan dapat dikembangkan lebih lanjut.
 
+## Profil Siswa dan Firebase
+
+Profil siswa disimpan di Cloud Firestore pada `users/{uid}`. Avatar dipilih dari
+aset SVG lokal di `assets/avatars/`, sedangkan ID avatar tersimpan di dokumen
+profil siswa agar pilihan tetap mengikuti akun setelah login kembali. Avatar NIVO
+digunakan jika profil belum memiliki pilihan avatar yang valid.
+
 ## Repository
 
 GitHub: https://github.com/NelenAnggreaini/NIVO

@@ -1,0 +1,26 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "nivo-f6533",
+          "appId": "1:276383933099:android:225af167acedc120e48dee",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "nivo-f6533",
+          "configurations": {
+            "android": "1:276383933099:android:225af167acedc120e48dee",
+            "ios": "1:276383933099:ios:56d631e32864f5f6e48dee",
+            "web": "1:276383933099:web:d6a9252fd3fec2a9e48dee"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}
